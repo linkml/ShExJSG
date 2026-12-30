@@ -8,51 +8,51 @@ _CONTEXT.TYPE_EXCEPTIONS.append("ObjectLiteral")
 _CONTEXT.TYPE_EXCEPTIONS.append("InnerContext")
 
 
-class _Anon1(jsg.JSGString):
+class _Anon1(jsg.String):
     pattern = jsg.JSGPattern(r'http://www\.w3\.org/ns/shex\.jsonld')
 
 
-class _Anon2(jsg.JSGString):
+class _Anon2(jsg.String):
     pattern = jsg.JSGPattern(r'http://www\.w3\.org/ns/shex\.jsonld')
 
 
-class _Anon3(jsg.JSGString):
+class _Anon3(jsg.String):
     pattern = jsg.JSGPattern(r'(iri)|(bnode)|(nonliteral)|(literal)')
 
 
-class LANGTAG(jsg.JSGString):
+class LANGTAG(jsg.String):
     pattern = jsg.JSGPattern(r'[a-zA-Z]+(\-([a-zA-Z0-9])+)*')
 
 
-class PN_CHARS_BASE(jsg.JSGString):
-    pattern = jsg.JSGPattern(r'[A-Z]|[a-z]|[\u00C0-\u00D6]|[\u00D8-\u00F6]|[\u00F8-\u02FF]|[\u0370-\u037D]|[\u037F-\u1FFF]|[\u200C-\u200D]|[\u2070-\u218F]|[\u2C00-\u2FEF]|[\u3001-\uD7FF]|[\uF900-\uFDCF]|[\uFDF0-\uFFFD]|[\u10000-\uEFFFF]')
+class PN_CHARS_BASE(jsg.JSGText):
+    pattern = jsg.JSGPattern(r'[A-Z]|[a-z]|[À-Ö]|[Ø-ö]|[ø-˿]|[Ͱ-ͽ]|[Ϳ-῿]|[‌-‍]|[⁰-↏]|[Ⰰ-⿯]|[、-퟿]|[豈-﷏]|[ﷰ-�]|[𐀀-󯿿]')
 
 
-class HEX(jsg.JSGString):
+class HEX(jsg.JSGText):
     pattern = jsg.JSGPattern(r'[0-9]|[A-F]|[a-f]')
 
 
-class PN_CHARS_U(jsg.JSGString):
+class PN_CHARS_U(jsg.JSGText):
     pattern = jsg.JSGPattern(r'({PN_CHARS_BASE})|_'.format(PN_CHARS_BASE=PN_CHARS_BASE.pattern))
 
 
-class UCHAR(jsg.JSGString):
-    pattern = jsg.JSGPattern(r'\\\\u({HEX})({HEX})({HEX})({HEX})|\\\\U({HEX})({HEX})({HEX})({HEX})({HEX})({HEX})({HEX})({HEX})'.format(HEX=HEX.pattern))
+class UCHAR(jsg.JSGText):
+    pattern = jsg.JSGPattern(r'\\u({HEX})({HEX})({HEX})({HEX})|\\U({HEX})({HEX})({HEX})({HEX})({HEX})({HEX})({HEX})({HEX})'.format(HEX=HEX.pattern))
 
 
-class IRIREF(jsg.JSGString):
-    pattern = jsg.JSGPattern(r'([^\u0000-\u0020\u005C\u007B\u007D<>"|^`]|({UCHAR}))*'.format(UCHAR=UCHAR.pattern))
+class IRIREF(jsg.String):
+    pattern = jsg.JSGPattern('([^\x00-\\ \\\\\\{{\\}}<>"\\|\\^`]|({UCHAR}))*'.format(UCHAR=UCHAR.pattern))
 
 
-class PN_CHARS(jsg.JSGString):
-    pattern = jsg.JSGPattern(r'({PN_CHARS_U})|\-|[0-9]|\\u00B7|[\u0300-\u036F]|[\u203F-\u2040]'.format(PN_CHARS_U=PN_CHARS_U.pattern))
+class PN_CHARS(jsg.JSGText):
+    pattern = jsg.JSGPattern(r'({PN_CHARS_U})|\-|[0-9]|·|[̀-ͯ]|[‿-⁀]'.format(PN_CHARS_U=PN_CHARS_U.pattern))
 
 
-class BNODE(jsg.JSGString):
+class BNODE(jsg.String):
     pattern = jsg.JSGPattern(r'_:(({PN_CHARS_U})|[0-9])((({PN_CHARS})|\.)*({PN_CHARS}))?'.format(PN_CHARS=PN_CHARS.pattern, PN_CHARS_U=PN_CHARS_U.pattern))
 
 
-class PN_PREFIX(jsg.JSGString):
+class PN_PREFIX(jsg.JSGText):
     pattern = jsg.JSGPattern(r'({PN_CHARS_BASE})((({PN_CHARS})|\.)*({PN_CHARS}))?'.format(PN_CHARS=PN_CHARS.pattern, PN_CHARS_BASE=PN_CHARS_BASE.pattern))
 
 
@@ -62,23 +62,23 @@ class InnerContext(jsg.JSGObject):
     _strict = False
 
     def __init__(self,
-                 **_kwargs: typing.Dict[str, object]):
+                 **_kwargs: dict[str, object]):
         super().__init__(_CONTEXT, **_kwargs)
 
 
 
 class stringFacet_1_(jsg.JSGObject):
     _reference_types = []
-    _members = {'length': jsg.Integer,
-                'minlength': jsg.Integer,
-                'maxlength': jsg.Integer}
+    _members = {'length': typing.Optional[jsg.JSONInteger],
+                'minlength': typing.Optional[jsg.JSONInteger],
+                'maxlength': typing.Optional[jsg.JSONInteger]}
     _strict = True
 
     def __init__(self,
                  length: int = None,
                  minlength: int = None,
                  maxlength: int = None,
-                 **_kwargs: typing.Dict[str, object]):
+                 **_kwargs: dict[str, object]):
         super().__init__(_CONTEXT, **_kwargs)
         self.length = length
         self.minlength = minlength
@@ -95,7 +95,7 @@ class stringFacet_2_(jsg.JSGObject):
     def __init__(self,
                  pattern: str = None,
                  flags: typing.Optional[str] = None,
-                 **_kwargs: typing.Dict[str, object]):
+                 **_kwargs: dict[str, object]):
         super().__init__(_CONTEXT, **_kwargs)
         self.pattern = pattern
         self.flags = flags
@@ -104,12 +104,12 @@ class stringFacet_2_(jsg.JSGObject):
 
 class numericFacet(jsg.JSGObject):
     _reference_types = []
-    _members = {'mininclusive': jsg.Number,
-                'minexclusive': jsg.Number,
-                'maxinclusive': jsg.Number,
-                'maxexclusive': jsg.Number,
-                'totaldigits': jsg.Integer,
-                'fractiondigits': jsg.Integer}
+    _members = {'mininclusive': typing.Optional[jsg.JSONNumber],
+                'minexclusive': typing.Optional[jsg.JSONNumber],
+                'maxinclusive': typing.Optional[jsg.JSONNumber],
+                'maxexclusive': typing.Optional[jsg.JSONNumber],
+                'totaldigits': typing.Optional[jsg.JSONInteger],
+                'fractiondigits': typing.Optional[jsg.JSONInteger]}
     _strict = True
 
     def __init__(self,
@@ -119,7 +119,7 @@ class numericFacet(jsg.JSGObject):
                  maxexclusive: float = None,
                  totaldigits: int = None,
                  fractiondigits: int = None,
-                 **_kwargs: typing.Dict[str, object]):
+                 **_kwargs: dict[str, object]):
         super().__init__(_CONTEXT, **_kwargs)
         self.mininclusive = mininclusive
         self.minexclusive = minexclusive
@@ -137,7 +137,7 @@ class LiteralStem(jsg.JSGObject):
 
     def __init__(self,
                  stem: str = None,
-                 **_kwargs: typing.Dict[str, object]):
+                 **_kwargs: dict[str, object]):
         super().__init__(_CONTEXT, **_kwargs)
         self.stem = stem
 
@@ -150,7 +150,7 @@ class LanguageStem(jsg.JSGObject):
 
     def __init__(self,
                  stem: str = None,
-                 **_kwargs: typing.Dict[str, object]):
+                 **_kwargs: dict[str, object]):
         super().__init__(_CONTEXT, **_kwargs)
         self.stem = stem
 
@@ -162,19 +162,19 @@ class Wildcard(jsg.JSGObject):
     _strict = True
 
     def __init__(self,
-                 **_kwargs: typing.Dict[str, object]):
+                 **_kwargs: dict[str, object]):
         super().__init__(_CONTEXT, **_kwargs)
 
 
 
 class xsFacet_2_(jsg.JSGObject):
     _reference_types = [numericFacet]
-    _members = {'mininclusive': jsg.Number,
-                'minexclusive': jsg.Number,
-                'maxinclusive': jsg.Number,
-                'maxexclusive': jsg.Number,
-                'totaldigits': jsg.Integer,
-                'fractiondigits': jsg.Integer}
+    _members = {'mininclusive': typing.Optional[jsg.JSONNumber],
+                'minexclusive': typing.Optional[jsg.JSONNumber],
+                'maxinclusive': typing.Optional[jsg.JSONNumber],
+                'maxexclusive': typing.Optional[jsg.JSONNumber],
+                'totaldigits': typing.Optional[jsg.JSONInteger],
+                'fractiondigits': typing.Optional[jsg.JSONInteger]}
     _strict = True
 
     def __init__(self,
@@ -184,7 +184,7 @@ class xsFacet_2_(jsg.JSGObject):
                  maxexclusive: float = None,
                  totaldigits: int = None,
                  fractiondigits: int = None,
-                 **_kwargs: typing.Dict[str, object]):
+                 **_kwargs: dict[str, object]):
         super().__init__(_CONTEXT, **_kwargs)
         self.mininclusive = mininclusive
         self.minexclusive = minexclusive
@@ -197,16 +197,16 @@ class xsFacet_2_(jsg.JSGObject):
 
 class stringFacet(jsg.JSGObject):
     _reference_types = [stringFacet_1_, stringFacet_2_]
-    _members = {'length': typing.Optional[jsg.Integer],
-                'minlength': typing.Optional[jsg.Integer],
-                'maxlength': typing.Optional[jsg.Integer],
+    _members = {'length': typing.Optional[jsg.JSONInteger],
+                'minlength': typing.Optional[jsg.JSONInteger],
+                'maxlength': typing.Optional[jsg.JSONInteger],
                 'pattern': typing.Optional[jsg.String],
                 'flags': typing.Optional[jsg.String]}
     _strict = True
 
     def __init__(self,
                  opts_: typing.Union[stringFacet_1_, stringFacet_2_] = None,
-                 **_kwargs: typing.Dict[str, object]):
+                 **_kwargs: dict[str, object]):
         super().__init__(_CONTEXT, **_kwargs)
         if opts_ is not None:
             if isinstance(opts_, stringFacet_1_):
@@ -229,8 +229,8 @@ class LiteralStemRange(jsg.JSGObject):
 
     def __init__(self,
                  stem: typing.Union[str, Wildcard] = None,
-                 exclusions: typing.List[typing.Union[str, LiteralStem]] = None,
-                 **_kwargs: typing.Dict[str, object]):
+                 exclusions: list[typing.Union[str, LiteralStem]] = None,
+                 **_kwargs: dict[str, object]):
         super().__init__(_CONTEXT, **_kwargs)
         self.stem = stem
         self.exclusions = exclusions
@@ -244,7 +244,7 @@ class Language(jsg.JSGObject):
 
     def __init__(self,
                  languageTag: str = None,
-                 **_kwargs: typing.Dict[str, object]):
+                 **_kwargs: dict[str, object]):
         super().__init__(_CONTEXT, **_kwargs)
         self.languageTag = languageTag
 
@@ -258,8 +258,8 @@ class LanguageStemRange(jsg.JSGObject):
 
     def __init__(self,
                  stem: typing.Union[str, Wildcard] = None,
-                 exclusions: typing.List[typing.Union[str, LanguageStem]] = None,
-                 **_kwargs: typing.Dict[str, object]):
+                 exclusions: list[typing.Union[str, LanguageStem]] = None,
+                 **_kwargs: dict[str, object]):
         super().__init__(_CONTEXT, **_kwargs)
         self.stem = stem
         self.exclusions = exclusions
@@ -268,16 +268,16 @@ class LanguageStemRange(jsg.JSGObject):
 
 class xsFacet_1_(jsg.JSGObject):
     _reference_types = [stringFacet]
-    _members = {'length': typing.Optional[jsg.Integer],
-                'minlength': typing.Optional[jsg.Integer],
-                'maxlength': typing.Optional[jsg.Integer],
+    _members = {'length': typing.Optional[jsg.JSONInteger],
+                'minlength': typing.Optional[jsg.JSONInteger],
+                'maxlength': typing.Optional[jsg.JSONInteger],
                 'pattern': typing.Optional[jsg.String],
                 'flags': typing.Optional[jsg.String]}
     _strict = True
 
     def __init__(self,
                  opts_: typing.Union[stringFacet_1_, stringFacet_2_] = None,
-                 **_kwargs: typing.Dict[str, object]):
+                 **_kwargs: dict[str, object]):
         super().__init__(_CONTEXT, **_kwargs)
         if opts_ is not None:
             if isinstance(opts_, stringFacet_1_):
@@ -294,22 +294,22 @@ class xsFacet_1_(jsg.JSGObject):
 
 class xsFacet(jsg.JSGObject):
     _reference_types = [xsFacet_1_, xsFacet_2_]
-    _members = {'length': typing.Optional[typing.Optional[jsg.Integer]],
-                'minlength': typing.Optional[typing.Optional[jsg.Integer]],
-                'maxlength': typing.Optional[typing.Optional[jsg.Integer]],
-                'pattern': typing.Optional[typing.Optional[jsg.String]],
-                'flags': typing.Optional[typing.Optional[jsg.String]],
-                'mininclusive': typing.Optional[typing.Optional[jsg.Number]],
-                'minexclusive': typing.Optional[typing.Optional[jsg.Number]],
-                'maxinclusive': typing.Optional[typing.Optional[jsg.Number]],
-                'maxexclusive': typing.Optional[typing.Optional[jsg.Number]],
-                'totaldigits': typing.Optional[typing.Optional[jsg.Integer]],
-                'fractiondigits': typing.Optional[typing.Optional[jsg.Integer]]}
+    _members = {'length': typing.Optional[jsg.JSONInteger],
+                'minlength': typing.Optional[jsg.JSONInteger],
+                'maxlength': typing.Optional[jsg.JSONInteger],
+                'pattern': typing.Optional[jsg.String],
+                'flags': typing.Optional[jsg.String],
+                'mininclusive': typing.Optional[jsg.JSONNumber],
+                'minexclusive': typing.Optional[jsg.JSONNumber],
+                'maxinclusive': typing.Optional[jsg.JSONNumber],
+                'maxexclusive': typing.Optional[jsg.JSONNumber],
+                'totaldigits': typing.Optional[jsg.JSONInteger],
+                'fractiondigits': typing.Optional[jsg.JSONInteger]}
     _strict = True
 
     def __init__(self,
                  opts_: typing.Union[xsFacet_1_, xsFacet_2_] = None,
-                 **_kwargs: typing.Dict[str, object]):
+                 **_kwargs: dict[str, object]):
         super().__init__(_CONTEXT, **_kwargs)
         if opts_ is not None:
             if isinstance(opts_, xsFacet_1_):
@@ -346,7 +346,7 @@ class ObjectLiteral(jsg.JSGObject):
                  value: str = None,
                  language: typing.Optional[str] = None,
                  type: typing.Optional[str] = None,
-                 **_kwargs: typing.Dict[str, object]):
+                 **_kwargs: dict[str, object]):
         super().__init__(_CONTEXT, **_kwargs)
         self.value = value
         self.language = language
@@ -361,7 +361,7 @@ class IriStem(jsg.JSGObject):
 
     def __init__(self,
                  stem: str = None,
-                 **_kwargs: typing.Dict[str, object]):
+                 **_kwargs: dict[str, object]):
         super().__init__(_CONTEXT, **_kwargs)
         self.stem = stem
 
@@ -376,7 +376,7 @@ class SemAct(jsg.JSGObject):
     def __init__(self,
                  name: str = None,
                  code: typing.Optional[str] = None,
-                 **_kwargs: typing.Dict[str, object]):
+                 **_kwargs: dict[str, object]):
         super().__init__(_CONTEXT, **_kwargs)
         self.name = name
         self.code = code
@@ -397,8 +397,8 @@ class IriStemRange(jsg.JSGObject):
 
     def __init__(self,
                  stem: typing.Union[str, Wildcard] = None,
-                 exclusions: typing.List[typing.Union[str, IriStem]] = None,
-                 **_kwargs: typing.Dict[str, object]):
+                 exclusions: list[typing.Union[str, IriStem]] = None,
+                 **_kwargs: dict[str, object]):
         super().__init__(_CONTEXT, **_kwargs)
         self.stem = stem
         self.exclusions = exclusions
@@ -415,7 +415,7 @@ class ShapeExternal(jsg.JSGObject):
 
     def __init__(self,
                  id: typing.Optional[typing.Union[str, str]] = None,
-                 **_kwargs: typing.Dict[str, object]):
+                 **_kwargs: dict[str, object]):
         super().__init__(_CONTEXT, **_kwargs)
         self.id = id
 
@@ -433,7 +433,7 @@ class Annotation(jsg.JSGObject):
     def __init__(self,
                  predicate: str = None,
                  object: typing.Union[str, ObjectLiteral] = None,
-                 **_kwargs: typing.Dict[str, object]):
+                 **_kwargs: dict[str, object]):
         super().__init__(_CONTEXT, **_kwargs)
         self.predicate = predicate
         self.object = object
@@ -445,17 +445,17 @@ class NodeConstraint(jsg.JSGObject):
     _members = {'id': typing.Optional[shapeExprLabel],
                 'nodeKind': typing.Optional[_Anon3],
                 'datatype': typing.Optional[IRIREF],
-                'length': typing.Optional[typing.Optional[jsg.Integer]],
-                'minlength': typing.Optional[typing.Optional[jsg.Integer]],
-                'maxlength': typing.Optional[typing.Optional[jsg.Integer]],
-                'pattern': typing.Optional[typing.Optional[jsg.String]],
-                'flags': typing.Optional[typing.Optional[jsg.String]],
-                'mininclusive': typing.Optional[typing.Optional[jsg.Number]],
-                'minexclusive': typing.Optional[typing.Optional[jsg.Number]],
-                'maxinclusive': typing.Optional[typing.Optional[jsg.Number]],
-                'maxexclusive': typing.Optional[typing.Optional[jsg.Number]],
-                'totaldigits': typing.Optional[typing.Optional[jsg.Integer]],
-                'fractiondigits': typing.Optional[typing.Optional[jsg.Integer]],
+                'length': typing.Optional[jsg.JSONInteger],
+                'minlength': typing.Optional[jsg.JSONInteger],
+                'maxlength': typing.Optional[jsg.JSONInteger],
+                'pattern': typing.Optional[jsg.String],
+                'flags': typing.Optional[jsg.String],
+                'mininclusive': typing.Optional[jsg.JSONNumber],
+                'minexclusive': typing.Optional[jsg.JSONNumber],
+                'maxinclusive': typing.Optional[jsg.JSONNumber],
+                'maxexclusive': typing.Optional[jsg.JSONNumber],
+                'totaldigits': typing.Optional[jsg.JSONInteger],
+                'fractiondigits': typing.Optional[jsg.JSONInteger],
                 'values': typing.Optional[jsg.ArrayFactory('values', _CONTEXT, typing.Union[typing.Union[IRIREF, ObjectLiteral], IriStem, IriStemRange, LiteralStem, LiteralStemRange, Language, LanguageStem, LanguageStemRange], 1, None)]}
     _strict = True
 
@@ -464,8 +464,8 @@ class NodeConstraint(jsg.JSGObject):
                  nodeKind: typing.Optional[str] = None,
                  datatype: typing.Optional[str] = None,
                  opts_: typing.Union[xsFacet_1_, xsFacet_2_] = None,
-                 values: typing.Optional[typing.List[typing.Union[typing.Union[str, ObjectLiteral], IriStem, IriStemRange, LiteralStem, LiteralStemRange, Language, LanguageStem, LanguageStemRange]]] = None,
-                 **_kwargs: typing.Dict[str, object]):
+                 values: typing.Optional[list[typing.Union[typing.Union[str, ObjectLiteral], IriStem, IriStemRange, LiteralStem, LiteralStemRange, Language, LanguageStem, LanguageStemRange]]] = None,
+                 **_kwargs: dict[str, object]):
         super().__init__(_CONTEXT, **_kwargs)
         self.id = id
         self.nodeKind = nodeKind
@@ -505,11 +505,11 @@ class Schema(jsg.JSGObject):
     _strict = True
 
     def __init__(self,
-                 imports: typing.Optional[typing.List[str]] = None,
-                 startActs: typing.Optional[typing.List[SemAct]] = None,
+                 imports: typing.Optional[list[str]] = None,
+                 startActs: typing.Optional[list[SemAct]] = None,
                  start: typing.Optional[typing.Union["ShapeDecl", "ShapeOr", "ShapeAnd", "ShapeNot", NodeConstraint, "Shape", typing.Union[str, str], ShapeExternal]] = None,
-                 shapes: typing.Optional[typing.List[typing.Union["ShapeDecl", "ShapeOr", "ShapeAnd", "ShapeNot", NodeConstraint, "Shape", typing.Union[str, str], ShapeExternal]]] = None,
-                 **_kwargs: typing.Dict[str, object]):
+                 shapes: typing.Optional[list[typing.Union["ShapeDecl", "ShapeOr", "ShapeAnd", "ShapeNot", NodeConstraint, "Shape", typing.Union[str, str], ShapeExternal]]] = None,
+                 **_kwargs: dict[str, object]):
         super().__init__(_CONTEXT, **_kwargs)
         setattr(self, '@context', _kwargs.get('@context', None))
         self.imports = imports
@@ -522,7 +522,7 @@ class Schema(jsg.JSGObject):
 class ShapeDecl(jsg.JSGObject):
     _reference_types = []
     _members = {'id': typing.Optional[shapeExprLabel],
-                'abstract': typing.Optional[jsg.Boolean],
+                'abstract': typing.Optional[jsg.JSONBoolean],
                 'restricts': typing.Optional[jsg.ArrayFactory('restricts', _CONTEXT, typing.Union[IRIREF, BNODE], 1, None)],
                 'shapeExpr': "shapeExpr"}
     _strict = True
@@ -530,9 +530,9 @@ class ShapeDecl(jsg.JSGObject):
     def __init__(self,
                  id: typing.Optional[typing.Union[str, str]] = None,
                  abstract: typing.Optional[bool] = None,
-                 restricts: typing.Optional[typing.List[typing.Union[str, str]]] = None,
+                 restricts: typing.Optional[list[typing.Union[str, str]]] = None,
                  shapeExpr: typing.Union["ShapeDecl", "ShapeOr", "ShapeAnd", "ShapeNot", NodeConstraint, "Shape", typing.Union[str, str], ShapeExternal] = None,
-                 **_kwargs: typing.Dict[str, object]):
+                 **_kwargs: dict[str, object]):
         super().__init__(_CONTEXT, **_kwargs)
         self.id = id
         self.abstract = abstract
@@ -549,8 +549,8 @@ class ShapeOr(jsg.JSGObject):
 
     def __init__(self,
                  id: typing.Optional[typing.Union[str, str]] = None,
-                 shapeExprs: typing.List[typing.Union[ShapeDecl, "ShapeOr", "ShapeAnd", "ShapeNot", NodeConstraint, "Shape", typing.Union[str, str], ShapeExternal]] = None,
-                 **_kwargs: typing.Dict[str, object]):
+                 shapeExprs: list[typing.Union[ShapeDecl, "ShapeOr", "ShapeAnd", "ShapeNot", NodeConstraint, "Shape", typing.Union[str, str], ShapeExternal]] = None,
+                 **_kwargs: dict[str, object]):
         super().__init__(_CONTEXT, **_kwargs)
         self.id = id
         self.shapeExprs = shapeExprs
@@ -565,8 +565,8 @@ class ShapeAnd(jsg.JSGObject):
 
     def __init__(self,
                  id: typing.Optional[typing.Union[str, str]] = None,
-                 shapeExprs: typing.List[typing.Union[ShapeDecl, ShapeOr, "ShapeAnd", "ShapeNot", NodeConstraint, "Shape", typing.Union[str, str], ShapeExternal]] = None,
-                 **_kwargs: typing.Dict[str, object]):
+                 shapeExprs: list[typing.Union[ShapeDecl, ShapeOr, "ShapeAnd", "ShapeNot", NodeConstraint, "Shape", typing.Union[str, str], ShapeExternal]] = None,
+                 **_kwargs: dict[str, object]):
         super().__init__(_CONTEXT, **_kwargs)
         self.id = id
         self.shapeExprs = shapeExprs
@@ -582,7 +582,7 @@ class ShapeNot(jsg.JSGObject):
     def __init__(self,
                  id: typing.Optional[typing.Union[str, str]] = None,
                  shapeExpr: typing.Union[ShapeDecl, ShapeOr, ShapeAnd, "ShapeNot", NodeConstraint, "Shape", typing.Union[str, str], ShapeExternal] = None,
-                 **_kwargs: typing.Dict[str, object]):
+                 **_kwargs: dict[str, object]):
         super().__init__(_CONTEXT, **_kwargs)
         self.id = id
         self.shapeExpr = shapeExpr
@@ -593,7 +593,7 @@ class Shape(jsg.JSGObject):
     _reference_types = []
     _members = {'id': typing.Optional[shapeExprLabel],
                 'extends': typing.Optional[jsg.ArrayFactory('extends', _CONTEXT, typing.Union[IRIREF, BNODE], 1, None)],
-                'closed': typing.Optional[jsg.Boolean],
+                'closed': typing.Optional[jsg.JSONBoolean],
                 'extra': typing.Optional[jsg.ArrayFactory('extra', _CONTEXT, IRIREF, 1, None)],
                 'expression': typing.Optional["tripleExpr"],
                 'semActs': typing.Optional[jsg.ArrayFactory('semActs', _CONTEXT, SemAct, 1, None)],
@@ -602,13 +602,13 @@ class Shape(jsg.JSGObject):
 
     def __init__(self,
                  id: typing.Optional[typing.Union[str, str]] = None,
-                 extends: typing.Optional[typing.List[typing.Union[str, str]]] = None,
+                 extends: typing.Optional[list[typing.Union[str, str]]] = None,
                  closed: typing.Optional[bool] = None,
-                 extra: typing.Optional[typing.List[str]] = None,
+                 extra: typing.Optional[list[str]] = None,
                  expression: typing.Optional[typing.Union["EachOf", "OneOf", "TripleConstraint", typing.Union[str, str]]] = None,
-                 semActs: typing.Optional[typing.List[SemAct]] = None,
-                 annotations: typing.Optional[typing.List[Annotation]] = None,
-                 **_kwargs: typing.Dict[str, object]):
+                 semActs: typing.Optional[list[SemAct]] = None,
+                 annotations: typing.Optional[list[Annotation]] = None,
+                 **_kwargs: dict[str, object]):
         super().__init__(_CONTEXT, **_kwargs)
         self.id = id
         self.extends = extends
@@ -627,20 +627,20 @@ class EachOf(jsg.JSGObject):
     _reference_types = []
     _members = {'id': typing.Optional[tripleExprLabel],
                 'expressions': jsg.ArrayFactory('expressions', _CONTEXT, typing.Union["EachOf", "OneOf", "TripleConstraint", typing.Union[IRIREF, BNODE]], 2, None),
-                'min': typing.Optional[jsg.Integer],
-                'max': typing.Optional[jsg.Integer],
+                'min': typing.Optional[jsg.JSONInteger],
+                'max': typing.Optional[jsg.JSONInteger],
                 'semActs': typing.Optional[jsg.ArrayFactory('semActs', _CONTEXT, SemAct, 1, None)],
                 'annotations': typing.Optional[jsg.ArrayFactory('annotations', _CONTEXT, Annotation, 1, None)]}
     _strict = True
 
     def __init__(self,
                  id: typing.Optional[typing.Union[str, str]] = None,
-                 expressions: typing.List[typing.Union["EachOf", "OneOf", "TripleConstraint", typing.Union[str, str]]] = None,
+                 expressions: list[typing.Union["EachOf", "OneOf", "TripleConstraint", typing.Union[str, str]]] = None,
                  min: typing.Optional[int] = None,
                  max: typing.Optional[int] = None,
-                 semActs: typing.Optional[typing.List[SemAct]] = None,
-                 annotations: typing.Optional[typing.List[Annotation]] = None,
-                 **_kwargs: typing.Dict[str, object]):
+                 semActs: typing.Optional[list[SemAct]] = None,
+                 annotations: typing.Optional[list[Annotation]] = None,
+                 **_kwargs: dict[str, object]):
         super().__init__(_CONTEXT, **_kwargs)
         self.id = id
         self.expressions = expressions
@@ -655,20 +655,20 @@ class OneOf(jsg.JSGObject):
     _reference_types = []
     _members = {'id': typing.Optional[tripleExprLabel],
                 'expressions': jsg.ArrayFactory('expressions', _CONTEXT, typing.Union[EachOf, "OneOf", "TripleConstraint", typing.Union[IRIREF, BNODE]], 2, None),
-                'min': typing.Optional[jsg.Integer],
-                'max': typing.Optional[jsg.Integer],
+                'min': typing.Optional[jsg.JSONInteger],
+                'max': typing.Optional[jsg.JSONInteger],
                 'semActs': typing.Optional[jsg.ArrayFactory('semActs', _CONTEXT, SemAct, 1, None)],
                 'annotations': typing.Optional[jsg.ArrayFactory('annotations', _CONTEXT, Annotation, 1, None)]}
     _strict = True
 
     def __init__(self,
                  id: typing.Optional[typing.Union[str, str]] = None,
-                 expressions: typing.List[typing.Union[EachOf, "OneOf", "TripleConstraint", typing.Union[str, str]]] = None,
+                 expressions: list[typing.Union[EachOf, "OneOf", "TripleConstraint", typing.Union[str, str]]] = None,
                  min: typing.Optional[int] = None,
                  max: typing.Optional[int] = None,
-                 semActs: typing.Optional[typing.List[SemAct]] = None,
-                 annotations: typing.Optional[typing.List[Annotation]] = None,
-                 **_kwargs: typing.Dict[str, object]):
+                 semActs: typing.Optional[list[SemAct]] = None,
+                 annotations: typing.Optional[list[Annotation]] = None,
+                 **_kwargs: dict[str, object]):
         super().__init__(_CONTEXT, **_kwargs)
         self.id = id
         self.expressions = expressions
@@ -682,11 +682,11 @@ class OneOf(jsg.JSGObject):
 class TripleConstraint(jsg.JSGObject):
     _reference_types = []
     _members = {'id': typing.Optional[tripleExprLabel],
-                'inverse': typing.Optional[jsg.Boolean],
+                'inverse': typing.Optional[jsg.JSONBoolean],
                 'predicate': IRIREF,
                 'valueExpr': typing.Optional["shapeExpr"],
-                'min': typing.Optional[jsg.Integer],
-                'max': typing.Optional[jsg.Integer],
+                'min': typing.Optional[jsg.JSONInteger],
+                'max': typing.Optional[jsg.JSONInteger],
                 'onShapeExpression': typing.Optional["shapeExpr"],
                 'semActs': typing.Optional[jsg.ArrayFactory('semActs', _CONTEXT, SemAct, 1, None)],
                 'annotations': typing.Optional[jsg.ArrayFactory('annotations', _CONTEXT, Annotation, 1, None)]}
@@ -700,9 +700,9 @@ class TripleConstraint(jsg.JSGObject):
                  min: typing.Optional[int] = None,
                  max: typing.Optional[int] = None,
                  onShapeExpression: typing.Optional[typing.Union[ShapeDecl, ShapeOr, ShapeAnd, ShapeNot, NodeConstraint, Shape, typing.Union[str, str], ShapeExternal]] = None,
-                 semActs: typing.Optional[typing.List[SemAct]] = None,
-                 annotations: typing.Optional[typing.List[Annotation]] = None,
-                 **_kwargs: typing.Dict[str, object]):
+                 semActs: typing.Optional[list[SemAct]] = None,
+                 annotations: typing.Optional[list[Annotation]] = None,
+                 **_kwargs: dict[str, object]):
         super().__init__(_CONTEXT, **_kwargs)
         self.id = id
         self.inverse = inverse
